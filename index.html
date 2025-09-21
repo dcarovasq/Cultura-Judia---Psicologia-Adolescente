@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hub | Adolescencia Judía</title>
+  <style>
+    /* ================== Variables & Base ================== */
+    :root{
+      --azul:#004080;
+      --azul2:#0A66C2;
+      --dorado:#ffdd00;
+      --bg:#f5f9ff;
+      --texto:#1f2a37;
+      --card:#ffffff;
+      --borde:#e6eef7;
+      --shadow:0 10px 24px rgba(0,0,0,.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      color:var(--texto);
+      background:var(--bg);
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+
+    /* ================== Keyframes (animaciones suaves) ================== */
+    @keyframes fadeInUp{
+      from{opacity:0; transform:translateY(14px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+    @keyframes fadeIn{
+      from{opacity:0} to{opacity:1}
+    }
+    @keyframes floatSoft{
+      from{transform:translateY(0)} 50%{transform:translateY(-4px)} to{transform:translateY(0)}
+    }
+
+    /* ================== Hero ================== */
+    header{
+      position:relative;
+      padding:68px 20px 44px;
+      text-align:center;
+      color:#fff;
+      background: linear-gradient(135deg, var(--azul), var(--azul2));
+      overflow:hidden;
+      isolation:isolate;
+      animation: fadeIn .6s ease-out both;
+    }
+    /* Marca de agua (estrella de David abstracta) */
+    header::after{
+      content:"";
+      position:absolute; inset:auto -15% -40% -15%;
+      height:320px;
+      background:
+        conic-gradient(from 0deg at 50% 50%,
+        rgba(255,255,255,.12) 0 60deg, transparent 60 120deg,
+        rgba(255,255,255,.12) 120 180deg, transparent 180 240deg,
+        rgba(255,255,255,.12) 240 300deg, transparent 300 360deg);
+      transform:skewY(-8deg);
+      filter:blur(2px);
+      opacity:.65;
+      z-index:-1;
+      animation: floatSoft 8s ease-in-out infinite;
+    }
+    h1{margin:0 0 10px; font-size:clamp(28px,4.2vw,46px); font-weight:800; letter-spacing:.2px}
+    .sub{margin:0 auto; max-width:860px; font-size:clamp(14px,2.2vw,18px); opacity:.96}
+
+    /* ================== Nav ================== */
+    nav{
+      display:flex; flex-wrap:wrap; gap:10px;
+      justify-content:center;
+      background:var(--azul);
+      padding:10px 12px;
+      position:sticky; top:0; z-index:20;
+      box-shadow:0 6px 14px rgba(0,0,0,.08);
+      animation: fadeIn .6s .1s ease-out both;
+    }
+    nav a{
+      color:#fff; text-decoration:none; font-weight:700;
+      padding:8px 12px; border-radius:10px;
+      transition:.25s ease;
+      border:1px solid transparent;
+    }
+    nav a:hover, nav a:focus{
+      background:var(--azul2);
+      border-color:rgba(255,255,255,.28);
+      outline:none;
+    }
+
+    /* ================== Layout ================== */
+    .wrap{max-width:1120px; margin:30px auto; padding:0 16px}
+
+    /* ================== Hub Cards ================== */
+    .grid{
+      display:grid; gap:18px;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      margin-bottom:30px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--borde);
+      border-radius:16px;
+      padding:18px 18px 16px;
+      box-shadow:var(--shadow);
+      transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+      opacity:0; transform:translateY(14px);
+    }
+    /* Efecto hover */
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 16px 30px rgba(0,0,0,.12);
+      border-color:#d6e6ff;
+    }
+    .card h3{margin:6px 0 6px; color:var(--azul)}
+    .card p{margin:0 0 12px; font-size:14.7px}
+    .btn{
+      display:inline-block; padding:8px 12px; background:var(--azul);
+      color:#fff; border-radius:10px; text-decoration:none; font-weight:700;
+      border:1px solid transparent; transition:.25s ease;
+    }
+    .btn:hover, .btn:focus{ background:var(--azul2); border-color:rgba(255,255,255,.25); outline:none }
+
+    /* Estagger para las cards al cargar */
+    .card.reveal{animation: fadeInUp .55s ease-out forwards}
+    .grid .card:nth-child(1).reveal{animation-delay:.08s}
+    .grid .card:nth-child(2).reveal{animation-delay:.16s}
+    .grid .card:nth-child(3).reveal{animation-delay:.24s}
+    .grid .card:nth-child(4).reveal{animation-delay:.32s}
+    .grid .card:nth-child(5).reveal{animation-delay:.40s}
+    .grid .card:nth-child(6).reveal{animation-delay:.48s}
+
+    /* ================== Secciones ================== */
+    section{
+      background:#fff; border:1px solid var(--borde); border-radius:16px;
+      padding:22px 18px; margin:20px 0; box-shadow:var(--shadow);
+      opacity:0; transform:translateY(14px);
+    }
+    section h2{
+      margin:0 0 10px; color:var(--azul);
+      border-bottom:2px solid var(--azul2); padding-bottom:6px;
+    }
+    /* Grids internos */
+    .kblocks{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+    .k{
+      border:1px dashed var(--borde); border-radius:12px; padding:14px;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+    }
+    .k b{color:var(--azul)}
+    ul{margin:8px 0 0 0; padding-left:18px}
+    li{margin:6px 0}
+
+    /* Revelado de secciones al hacer scroll */
+    section.reveal{animation: fadeInUp .6s ease-out forwards}
+
+    /* ================== Footer ================== */
+    footer{
+      text-align:center; padding:18px; color:#fff; background:var(--azul); margin-top:28px;
+      box-shadow:0 -6px 14px rgba(0,0,0,.08);
+      animation: fadeIn .6s .2s ease-out both;
+    }
+
+    /* ================== Accesibilidad ================== */
+    a:focus, .btn:focus, .card:focus{outline:3px solid var(--dorado); outline-offset:2px}
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Hub: Adolescencia Judía</h1>
+    <p class="sub">Tradición + modernidad para tu clase: ritos de paso, Shabat, alimentación kosher, retos actuales y referencias audiovisuales.</p>
+  </header>
+
+  <nav>
+    <a href="#hub">Inicio</a>
+    <a href="#adolescencia">Adolescencia</a>
+    <a href="#ritos">Ritos</a>
+    <a href="#shabat">Shabat & Kosher</a>
+    <a href="#retos">Retos</a>
+    <a href="#peliculas">Películas</a>
+    <a href="#colombia">Comparación</a>
+  </nav>
+
+  <div class="wrap" id="hub">
+    <!-- ====== HUB: Tarjetas ====== -->
+    <div class="grid" role="list">
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Adolescencia actual</h3>
+        <p>Identidad, familia y vida cotidiana hoy.</p>
+        <a class="btn" href="#adolescencia">Abrir</a>
+      </article>
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Ritos de paso</h3>
+        <p>Bar Mitzvá (13) y Bat Mitzvá (12), versión moderna.</p>
+        <a class="btn" href="#ritos">Abrir</a>
+      </article>
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Shabat & Kosher</h3>
+        <p>Paso a paso del Shabat y claves de la dieta.</p>
+        <a class="btn" href="#shabat">Abrir</a>
+      </article>
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Retos actuales</h3>
+        <p>Identidad, redes, escuela y discriminación.</p>
+        <a class="btn" href="#retos">Abrir</a>
+      </article>
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Películas/Series</h3>
+        <p>Historias recientes que tocan la temática.</p>
+        <a class="btn" href="#peliculas">Abrir</a>
+      </article>
+      <article class="card" role="listitem" tabindex="0">
+        <h3>Comparación (Colombia)</h3>
+        <p>Comentario breve al final.</p>
+        <a class="btn" href="#colombia">Abrir</a>
+      </article>
+    </div>
+
+    <!-- ====== Sección: Adolescencia ====== -->
+    <section id="adolescencia" aria-labelledby="t-adolescencia">
+      <h2 id="t-adolescencia">Adolescencia judía actual</h2>
+      <div class="kblocks">
+        <div class="k">
+          <b>Vida cotidiana:</b>
+          <ul>
+            <li>Equilibrio entre tradición (familia, comunidad) y globalización (escuela laica, redes, deportes).</li>
+            <li>Participación en campamentos y clubes juveniles; vínculos con la diáspora.</li>
+          </ul>
+        </div>
+        <div class="k">
+          <b>Identidad:</b>
+          <ul>
+            <li>Herencia cultural + gustos modernos (música, moda, tecnología).</li>
+            <li>Programas internacionales que amplían la perspectiva juvenil.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Sección: Ritos ====== -->
+    <section id="ritos" aria-labelledby="t-ritos">
+      <h2 id="t-ritos">Ritos de paso (versión moderna)</h2>
+      <div class="kblocks">
+        <div class="k">
+          <b>Bar Mitzvá (niños, 13):</b>
+          <ul>
+            <li>Preparación (lectura de Torá en hebreo).</li>
+            <li>Ceremonia: kipá, talit, lectura pública.</li>
+            <li>Fiesta contemporánea: DJ, fotos, transmisión en vivo.</li>
+          </ul>
+        </div>
+        <div class="k">
+          <b>Bat Mitzvá (niñas, 12):</b>
+          <ul>
+            <li>Discurso personal / estudio de textos.</li>
+            <li>Según comunidad: lectura/velas.</li>
+            <li>Celebración social con estética actual.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Sección: Shabat & Kosher ====== -->
+    <section id="shabat" aria-labelledby="t-shabat">
+      <h2 id="t-shabat">Shabat & Alimentación Kosher</h2>
+      <div class="kblocks">
+        <div class="k">
+          <b>Shabat (viernes noche → sábado noche):</b>
+          <ul>
+            <li>Encendido de velas; cena familiar (jalá, bendiciones).</li>
+            <li>Descanso de trabajo/tecnología (familias más observantes).</li>
+            <li>Sinagoga, estudio y tiempo en familia.</li>
+            <li>Havdalá para cerrar (copa, velas, especias).</li>
+          </ul>
+        </div>
+        <div class="k">
+          <b>Kosher (claves):</b>
+          <ul>
+            <li>Carnes permitidas (rumiantes con pezuña hendida); aves (pollo, pavo).</li>
+            <li>Pescado con aletas y escamas; prohibidos cerdo y mariscos.</li>
+            <li>No mezclar carne con leche (utensilios separados).</li>
+            <li>Certificación/supervisión en productos y restaurantes.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Sección: Retos ====== -->
+    <section id="retos" aria-labelledby="t-retos">
+      <h2 id="t-retos">Retos actuales</h2>
+      <ul>
+        <li>Conciliar Shabat/kosher con agenda escolar y vida social.</li>
+        <li>Presencia en redes vs. períodos de desconexión (p. ej., Shabat digital).</li>
+        <li>Antisemitismo online; educación en diversidad y seguridad digital.</li>
+        <li>Expectativas familiares/académicas vs. proyectos personales.</li>
+      </ul>
+    </section>
+
+    <!-- ====== Sección: Películas/Series ====== -->
+    <section id="peliculas" aria-labelledby="t-pelis">
+      <h2 id="t-pelis">Películas y series que tocan la adolescencia judía</h2>
+      <ul>
+        <li><i>No estás invitado a mi Bat Mitzvá</i> — comedia escolar, amistad, rito de paso.</li>
+        <li><i>Shtisel</i> — vida familiar, juventud y elecciones personales.</li>
+        <li><i>Unorthodox</i> — juventud, decisiones y choque tradición/modernidad.</li>
+      </ul>
+    </section>
+
+    <!-- ====== Sección: Comparación ====== -->
+    <section id="colombia" aria-labelledby="t-col">
+      <h2 id="t-col">Comentario final: Colombia</h2>
+      <p>En Colombia, ritos sociales como <b>quince años</b> y <b>ceremonias de grado</b> marcan la transición y reconocimiento juvenil, con foco más social/ académico que religioso.</p>
+    </section>
+  </div>
+
+  <footer>
+    Exposición – Psicología de la Adolescencia · © 2025
+  </footer>
+
+  <!-- ====== JS mínimo para revelar al hacer scroll ====== -->
+  <script>
+    (function(){
+      const revealables = [
+        ...document.querySelectorAll('.card'),
+        ...document.querySelectorAll('section')
+      ];
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{
+          if(entry.isIntersecting){
+            entry.target.classList.add('reveal');
+            io.unobserve(entry.target);
+          }
+        });
+      }, {threshold: 0.12});
+      revealables.forEach(el=> io.observe(el));
+      // Revela las cards del hub inmediatamente (suavizado por stagger)
+      document.querySelectorAll('.grid .card').forEach(c=> c.classList.add('reveal'));
+    })();
+  </script>
+</body>
+</html>
